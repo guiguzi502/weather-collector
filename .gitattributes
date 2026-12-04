@@ -30,3 +30,21 @@
 *.ttf           binary
 *.ttc           binary
 *.otf           binary
+
+# ── GitHub 语言统计覆盖 ──────────────────────────────
+# 问题：docs/output 里的 weather_map.html（640 KB，ECharts 内联）体积
+# 远超全部 Python 源码（124 KB），linguist 按字节数判定 → 整个仓库显示成 HTML。
+# 但这些 HTML 是**每日 CI 自动生成的产物**，不是手写源码。
+# 让它们不参与语言统计，仓库语言回归真实的 Python。
+docs/weather_map.html     linguist-detectable=false
+output/weather_map.html   linguist-detectable=false
+output/weather_report.html linguist-detectable=false
+docs/*.html               linguist-detectable=false
+output/*.html             linguist-detectable=false
+docs/*.svg                linguist-detectable=false
+output/*.svg              linguist-detectable=false
+
+# 生成的产物在 diff / review 里也不用看
+docs/weather_map.html     linguist-generated=true
+output/weather_map.html   linguist-generated=true
+output/weather_report.html linguist-generated=true
